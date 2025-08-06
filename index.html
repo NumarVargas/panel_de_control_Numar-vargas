@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TeraPanel</title>
+  <link rel="stylesheet" href="estilos.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar" id="sidebar">
+      <div class="logo">
+        <span class="logo-text">T</span>
+        <span class="logo-full">TeraPanel</span>
+      </div>
+      <nav class="nav">
+        <a href="#" class="active">Inicio</a>
+        <a href="#">Clientes</a>
+        <a href="#">Órdenes</a>
+        <a href="#">Reportes</a>
+        <a href="#">Ajustes</a>
+      </nav>
+    </aside>
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="main-content" id="main">
+      <header class="header">
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <input type="text" placeholder="Buscar..." />
+        <div class="icons">
+          <span>🔔<span class="badge">5</span></span>
+          <span>👤</span>
+        </div>
+      </header>
+
+      <section class="estadisticas">
+        <div class="card">
+          <h3>3,210</h3>
+          <p>Clientes nuevos</p>
+          <span class="positivo">+18%</span>
+        </div>
+        <div class="card">
+          <h3>928</h3>
+          <p>Órdenes enviadas</p>
+          <span class="positivo">+5%</span>
+        </div>
+        <div class="card">
+          <h3>$82,950</h3>
+          <p>Ingresos totales</p>
+          <span class="positivo">+27%</span>
+        </div>
+        <div class="card">
+          <h3>94%</h3>
+          <p>Clientes satisfechos</p>
+          <span class="negativo">-1%</span>
+        </div>
+      </section>
+
+      <section class="tabla-usuarios">
+        <h2>Últimos Clientes</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Email</th>
+              <th>Rol</th>
+              <th>Estado</th>
+              <th>Registro</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>101</td>
+              <td>Lucas Fernández</td>
+              <td>lucasf@correo.com</td>
+              <td><span class="rol usuario">CLIENTE</span></td>
+              <td><span class="estado activo">Activo</span></td>
+              <td>03/07/2024</td>
+            </tr>
+            <tr>
+              <td>102</td>
+              <td>Sofía Martínez</td>
+              <td>sofia.mtz@correo.com</td>
+              <td><span class="rol admin">ADMIN</span></td>
+              <td><span class="estado inactivo">Inactivo</span></td>
+              <td>30/06/2024</td>
+            </tr>
+            <tr>
+              <td>103</td>
+              <td>Diego Ríos</td>
+              <td>diego.rios@correo.com</td>
+              <td><span class="rol moderador">GESTOR</span></td>
+              <td><span class="estado activo">Activo</span></td>
+              <td>28/06/2024</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+
+    menuToggle.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('show');
+    });
+
+    overlay.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('show');
+    });
+  </script>
+</body>
+</html>
